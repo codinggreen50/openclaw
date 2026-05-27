@@ -1,57 +1,83 @@
-# OpenClaw Public Starter
+# OpenClaw Setup
 
-OpenClaw Public Starter is a local-first, offline MVP for structured signal mining and hypothesis generation.
+Minimal public setup notes for a local OpenClaw install.
 
-The current public package includes the PHARMA-LENS prototype: a deterministic Python CLI that ingests acquisition records, mines repeatable signals, scores candidate companies, and writes immutable hypothesis files for manual review.
+## Local Version
 
-This repository intentionally avoids live integrations. It does not include API keys, Discord automation, scheduled jobs, paid provider calls, trading actions, or production deployment state.
-
-## Requirements
-
-- Python 3.11+
-
-## Setup
+This setup was checked with:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -e .
+openclaw --version
 ```
 
-## Quick Start
+Expected local result at the time this repo was created:
 
-Initialize a local workspace:
+```text
+OpenClaw 2026.4.2 (d74a122)
+```
+
+## Basic Setup
+
+Run the guided setup:
 
 ```bash
-python3 -m pharma_lens init
+openclaw setup
 ```
 
-Write candidate templates:
+Or use the broader onboarding flow:
 
 ```bash
-python3 -m pharma_lens write-candidate-template
+openclaw onboard
 ```
 
-Run the tests:
+Check health:
 
 ```bash
-python3 -m unittest discover -s tests
+openclaw doctor
+openclaw status
 ```
 
-## CLI Commands
+Start the local gateway:
 
 ```bash
-python3 -m pharma_lens ingest-nvs --input inputs/nvs_acquisitions.csv
-python3 -m pharma_lens mine-signals --acquirer NVS
-python3 -m pharma_lens validate-candidates --input inputs/candidates.csv
-python3 -m pharma_lens score-candidates --input inputs/candidates.csv --acquirer NVS
-python3 -m pharma_lens generate-hypotheses --threshold 0.55 --created-date 2026-05-05
+openclaw gateway
 ```
 
-## Repository Boundary
+For isolated testing, use the dev profile:
 
-This public repo is a cleaned release starter. Private reports, local `.env` files, provider logs, live approval artifacts, and machine-specific deployment state are intentionally excluded.
+```bash
+openclaw --dev gateway
+```
 
-## License
+Open the dashboard:
 
-No open-source license has been selected yet. Until a license is added, all rights are reserved by the repository owner.
+```bash
+openclaw dashboard
+```
+
+## Useful Commands
+
+```bash
+openclaw configure
+openclaw config validate
+openclaw models --help
+openclaw channels --help
+openclaw message --help
+openclaw cron --help
+openclaw security --help
+```
+
+## Safety Notes
+
+- Do not commit `.env` files, tokens, local state, logs, QR codes, or channel credentials.
+- Keep public examples generic.
+- Use `openclaw --dev ...` when testing so state is isolated under a dev profile.
+- Review scheduled jobs with `openclaw cron list` before enabling automation.
+
+## Docs
+
+OpenClaw CLI docs:
+
+```text
+https://docs.openclaw.ai/cli
+```
